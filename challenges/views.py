@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect
+from django.urls import reverse
 # Create your views here.
 
 monthly_challenges = {
@@ -22,7 +23,8 @@ def monthly_challenge_by_number(_, month):
     if month > len(months):
         return HttpResponseNotFound("This month is not supported")
     forward_month = months[month-1]
-    return HttpResponseRedirect(f"/challenges/{forward_month}")
+    redirect_path = reverse("month-challenge", args=[forward_month]) # The path will now be: "challenges/January" for example
+    return HttpResponseRedirect(redirect_path)
 
 def monthly_challenge(request, month):
     challenges_text = None
