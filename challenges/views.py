@@ -18,6 +18,18 @@ monthly_challenges = {
     "december": "Walk for at least 120 mins everyday",
 }
 
+def index(request):
+    list_items = ""
+    months = list(monthly_challenges.keys())
+    
+    for month in months:
+        capitalized_moth = month.capitalize()
+        month_path = reverse("month-challenge", args=[month])
+        list_items += f"<li><a href=\"{month_path}\">{capitalized_moth}</a></li>"
+
+    response_data = f"<ul>{list_items}</ul>"
+    return HttpResponse(response_data)
+
 def monthly_challenge_by_number(_, month):
     months = list(monthly_challenges.keys())
     if month > len(months):
@@ -27,17 +39,9 @@ def monthly_challenge_by_number(_, month):
     return HttpResponseRedirect(redirect_path)
 
 def monthly_challenge(request, month):
-    challenges_text = None
-    if month == "january":
-        challenges_text = "Walk for at least 10 mins everyday"
-    elif month == "february":
-        challenges_text = "Walk for at least 20 mins everyday"
-    elif month == "march":
-        challenges_text = "Walk for at least 30 mins everyday"
-    elif month == "april":
-        challenges_text = "Walk for at least 40 mins everyday"
-    elif month == "may":
-        challenges_text = "Walk for at least 50 mins everyday"
-    else:
+    try:
+        challenges_text = monthly_challenges[month]
+        response_data = f"<h1>{challenges_text}</h1>"
+        return HttpResponse(response_data)
+    except:
         return HttpResponseNotFound("This month is not supported")
-    return HttpResponse(challenges_text)
